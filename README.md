@@ -22,7 +22,7 @@ Repositori ini digunakan lintas mata kuliah, dengan fokus dokumentasi ini pada p
 | `LaundryKita - GUI_FINAL/` | **Aplikasi desktop OOP (versi final)** beserta `laundrykita.sql` yang didokumentasikan pada README ini. |
 | `LaundryKita - Web/` | Proyek aplikasi web untuk mata kuliah Pemrograman Web. |
 | `LAUNDRYKITA_ASSEMBLED.sql` | Skema basis data gabungan untuk mata kuliah Basis Data. |
-| `docs/` | Dokumentasi UML Class Diagram ([`class-diagram.png`](docs/class-diagram.png) dan [`class-diagram.puml`](docs/class-diagram.puml)). |
+| `Class-diagram/` | Dokumentasi UML Class Diagram ([`class-diagram.png`](Class-diagram/class-diagram.png) dan [`class-diagram.puml`](Class-diagram/class-diagram.puml)). |
 
 ## Fitur
 
@@ -81,9 +81,9 @@ LaundryKita - GUI_FINAL/src/main/java/laundrykita/
 
 Arsitektur aplikasi menerapkan pemisahan tanggung jawab berbasis OOP ke dalam lapisan presentasi (`view`, `gui`), layanan bisnis (`service`), akses data (`dao`), konfigurasi/utilitas (`config`, `util`), dan model domain (`model`).
 
-![Class Diagram LaundryKita](docs/class-diagram.png)
+![Class Diagram LaundryKita](Class-diagram/class-diagram.png)
 
-Sumber diagram tersedia di [`docs/class-diagram.puml`](docs/class-diagram.puml).
+Sumber diagram tersedia di [`Class-diagram/class-diagram.puml`](Class-diagram/class-diagram.puml).
 
 ## Database
 

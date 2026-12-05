@@ -13,6 +13,17 @@ Aplikasi desktop untuk mencatat pesanan laundry, mengelola pelanggan dan layanan
 
 LaundryKita adalah aplikasi desktop Java Swing dengan dua peran. Admin mencatat pesanan, mengelola data pelanggan dan layanan, lalu memperbarui status cucian. Pelanggan melihat status pesanan, rincian tagihan, dan riwayat cucian dari akun masing-masing.
 
+## Isi Repositori
+
+Repositori ini digunakan lintas mata kuliah, dengan fokus dokumentasi ini pada proyek aplikasi desktop OOP:
+
+| Folder / File | Keterangan |
+| --- | --- |
+| `LaundryKita - GUI_FINAL/` | **Aplikasi desktop OOP (versi final)** beserta `laundrykita.sql` yang didokumentasikan pada README ini. |
+| `LaundryKita - Web/` | Proyek aplikasi web untuk mata kuliah Pemrograman Web. |
+| `LAUNDRYKITA_ASSEMBLED.sql` | Skema basis data gabungan untuk mata kuliah Basis Data. |
+| `Class-diagram/` | Dokumentasi UML Class Diagram ([`class-diagram.png`](Class-diagram/class-diagram.png) dan [`class-diagram.puml`](Class-diagram/class-diagram.puml)). |
+
 ## Fitur
 
 ### Admin
@@ -42,16 +53,16 @@ Akun pelanggan dibuat oleh admin. Tidak ada pendaftaran mandiri dari halaman log
 | Bahasa | Java 17 atau lebih baru |
 | Antarmuka | Java Swing, FlatLaf 3.8 |
 | Database | MySQL 8.x, MySQL Connector/J 8.4.0 |
-| Password | ***** |
+| Password | jBCrypt 0.4 |
 | Pemilih tanggal | JCalendar 1.4 |
 | Build | Proyek IntelliJ IDEA, tanpa Maven atau Gradle |
 
-Seluruh dependensi berada di `app/lib` dan sudah terdaftar di `.idea/libraries/lib.xml`. `protobuf-java-3.25.1.jar` disertakan sebagai pendukung Connector/J.
+Seluruh dependensi berada di `LaundryKita - GUI_FINAL/app/lib` dan sudah terdaftar di `LaundryKita - GUI_FINAL/.idea/libraries/lib.xml`. `protobuf-java-3.25.1.jar` disertakan sebagai pendukung Connector/J.
 
 ## Struktur proyek
 
 ```text
-src/main/java/laundrykita/
+LaundryKita - GUI_FINAL/src/main/java/laundrykita/
 ├── Main.java
 ├── config/     konfigurasi koneksi JDBC
 ├── dao/        akses data dan query SQL
@@ -65,6 +76,14 @@ src/main/java/laundrykita/
 ├── view/       frame utama dan perpindahan halaman
 └── util/       hash password bcrypt
 ```
+
+## Class Diagram
+
+Arsitektur aplikasi menerapkan pemisahan tanggung jawab berbasis OOP ke dalam lapisan presentasi (`view`, `gui`), layanan bisnis (`service`), akses data (`dao`), konfigurasi/utilitas (`config`, `util`), dan model domain (`model`).
+
+![Class Diagram LaundryKita](Class-diagram/class-diagram.png)
+
+Sumber diagram tersedia di [`Class-diagram/class-diagram.puml`](Class-diagram/class-diagram.puml).
 
 ## Database
 
@@ -140,14 +159,15 @@ Kode pesanan dibentuk dari `id_order` dengan format `#LK001`, `#LK002`, dan sete
 
 ### 1. Siapkan database
 
-Pastikan MySQL berjalan di port `3306`, lalu buat database dan impor file SQL.
+Pastikan MySQL berjalan di port `3306`, lalu masuk ke folder `LaundryKita - GUI_FINAL`, buat database, dan impor file SQL.
 
 ```bash
+cd "LaundryKita - GUI_FINAL"
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS laundrykita CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 mysql -u root -p laundrykita < laundrykita.sql
 ```
 
-Di XAMPP, database `laundrykita` bisa dibuat lewat phpMyAdmin, lalu file `laundrykita.sql` diimpor dari tab Import.
+Di XAMPP, database `laundrykita` bisa dibuat lewat phpMyAdmin, lalu file `LaundryKita - GUI_FINAL/laundrykita.sql` diimpor dari tab Import.
 
 ### 2. Atur koneksi
 
@@ -159,7 +179,7 @@ User     : root
 Password : kosong
 ```
 
-Untuk pengaturan lain, buat file `database.properties` di direktori kerja aplikasi:
+Untuk pengaturan lain, buat file `database.properties` di folder `LaundryKita - GUI_FINAL`:
 
 ```properties
 db.url=jdbc:mysql://localhost:3306/laundrykita?useUnicode=true&characterEncoding=UTF-8
@@ -177,17 +197,28 @@ Nilai dibaca dengan urutan: system property, environment variable, `database.pro
 
 ### 3. Jalankan
 
-Lewat IntelliJ IDEA, buka folder proyek, pilih JDK 17 atau lebih baru, lalu jalankan main class `laundrykita.Main`. Library `lib` sudah menunjuk ke jar di `app/lib`.
+Lewat IntelliJ IDEA, buka folder `LaundryKita - GUI_FINAL`, pilih JDK 17 atau lebih baru, lalu jalankan main class `laundrykita.Main`. Library `lib` sudah menunjuk ke jar di `app/lib`.
 
 Lewat terminal Git Bash di Windows:
 
 ```bash
+cd "LaundryKita - GUI_FINAL"
 mkdir -p out/classes
 javac -encoding UTF-8 -cp "app/lib/*" -d out/classes $(find src/main/java -name '*.java')
 java -cp "out/classes;app/lib/*" laundrykita.Main
 ```
 
-Jalankan perintah dari root proyek agar `database.properties` ditemukan. Di Linux atau macOS, ganti pemisah classpath `;` menjadi `:`.
+Lewat Windows PowerShell:
+
+```powershell
+Set-Location "LaundryKita - GUI_FINAL"
+New-Item -ItemType Directory -Force -Path out\classes | Out-Null
+$sources = Get-ChildItem -Path src\main\java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -cp "app\lib\*" -d out\classes $sources
+java -cp "out\classes;app\lib\*" laundrykita.Main
+```
+
+Jalankan perintah dari folder `LaundryKita - GUI_FINAL` agar `database.properties` ditemukan. Di Linux atau macOS, ganti pemisah classpath `;` menjadi `:`.
 
 ### 4. Masuk
 

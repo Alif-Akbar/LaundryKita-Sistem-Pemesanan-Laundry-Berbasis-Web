@@ -1,0 +1,534 @@
+@startuml
+title LaundryKita - Class Diagram (OOP)
+
+set namespaceSeparator none
+top to bottom direction
+skinparam dpi 110
+scale max 3600 width
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam packageStyle rectangle
+skinparam nodesep 16
+skinparam ranksep 28
+
+skinparam package {
+  BackgroundColor #FAF6F1
+  BorderColor #C9B9A8
+  FontColor #2B2520
+  FontStyle bold
+}
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #8A3E24
+  ArrowColor #6E645B
+  FontColor #2B2520
+  HeaderBackgroundColor #F7E7DE
+}
+
+package "laundrykita" {
+  class Main {
+    + {static} main(String[]) : void
+  }
+}
+
+package "laundrykita.view" {
+  class MainFrame <<JFrame>> {
+    - authService : AuthService
+    - currentSession : UserSession
+    - loginPanel : LoginPanel
+    - areaPanel : JPanel
+    + MainFrame()
+    + showLogin() : void
+    + showAdmin(UserSession) : void
+    + showCustomer(UserSession) : void
+    + logout() : void
+    ~ handleLogin(UserSession) : void
+  }
+}
+
+package "laundrykita.gui" {
+  class NavSidebar <<JPanel>> {
+    - items : Map<String, NavButton>
+    + NavSidebar(String, String, Runnable)
+    + addItem(String, String, String, Runnable) : void
+    + setActive(String) : void
+    + setUserName(String) : void
+  }
+
+  class UiTheme {
+    + {static} install() : void
+  }
+
+  class UiComponents <<utility>> {
+    + {static} header(String, String, JComponent...) : JPanel
+    + {static} card(LayoutManager) : RoundedPanel
+    + {static} table(JTable) : JTable
+    + {static} showError(Component, RuntimeException) : void
+  }
+
+  class UiFormat <<utility>> {
+    + {static} rupiah(BigDecimal) : String
+    + {static} weight(BigDecimal) : String
+    + {static} date(LocalDate) : String
+  }
+
+  class UiIcons <<utility>> {
+    + {static} icon(String, Color, int) : Icon
+    + {static} appIcon(int) : Image
+  }
+}
+
+package "laundrykita.gui.login" {
+  class LoginPanel <<JPanel>> {
+    - authService : AuthService
+    - onLoginSuccess : Consumer<UserSession>
+    - emailField : JTextField
+    - passwordField : JPasswordField
+    + LoginPanel(Consumer<UserSession>)
+    + LoginPanel(AuthService, Consumer<UserSession>)
+    + focusEmail() : void
+    - attemptLogin() : void
+  }
+}
+
+package "laundrykita.gui.admin" {
+  class AdminPanel <<JPanel>> {
+    - dashboardPanel : AdminDashboardPanel
+    - ordersPanel : AdminOrdersPanel
+    - newOrderPanel : NewOrderPanel
+    - customersPanel : AdminCustomersPanel
+    - servicesPanel : AdminServicesPanel
+    - sidebar : NavSidebar
+    + AdminPanel(UserSession, Runnable)
+    - show(String) : void
+  }
+
+  class AdminDashboardPanel <<JPanel>> {
+    - orderService : OrderService
+    ~ refresh() : void
+  }
+
+  class AdminOrdersPanel <<JPanel>> {
+    - orderService : OrderService
+    - orders : List<Order>
+    ~ refresh() : void
+    - showDetail() : void
+    - deleteOrder() : void
+  }
+
+  class NewOrderPanel <<JPanel>> {
+    - session : UserSession
+    - orderService : OrderService
+    - customerService : CustomerService
+    - catalogService : CatalogService
+    - services : List<Service>
+    ~ refresh() : void
+    - updatePreview() : void
+    - submit() : void
+  }
+
+  class AdminCustomersPanel <<JPanel>> {
+    - customerService : CustomerService
+    - allCustomers : List<Customer>
+    ~ refresh() : void
+    - addCustomer() : void
+    - editCustomer() : void
+    - deleteCustomer() : void
+  }
+
+  class AdminServicesPanel <<JPanel>> {
+    - catalogService : CatalogService
+    - services : List<Service>
+    ~ refresh() : void
+    - addService() : void
+    - editService() : void
+    - deleteService() : void
+  }
+
+  class "OrderDetailDialog" as AdminOrderDetailDialog <<JDialog>> {
+    - orderService : OrderService
+    - order : Order
+    - changed : boolean
+    ~ isChanged() : boolean
+    - saveStatus() : void
+  }
+
+  class CustomerFormDialog <<JDialog>> {
+    - customerService : CustomerService
+    - existing : Customer
+    - saved : boolean
+    ~ isSaved() : boolean
+    - save() : void
+  }
+
+  class ServiceFormDialog <<JDialog>> {
+    - catalogService : CatalogService
+    - existing : Service
+    - saved : boolean
+    ~ isSaved() : boolean
+    - save() : void
+  }
+}
+
+package "laundrykita.gui.customer" {
+  class CustomerPanel <<JPanel>> {
+    - dashboardPanel : CustomerDashboardPanel
+    - ordersPanel : CustomerOrdersPanel
+    - profilePanel : CustomerProfilePanel
+    - sidebar : NavSidebar
+    + CustomerPanel(UserSession, Runnable)
+    - show(String) : void
+  }
+
+  class CustomerDashboardPanel <<JPanel>> {
+    - session : UserSession
+    - customerService : CustomerService
+    - orderService : OrderService
+    ~ refresh() : void
+  }
+
+  class CustomerOrdersPanel <<JPanel>> {
+    - session : UserSession
+    - orderService : OrderService
+    - loaded : List<Order>
+    ~ refresh() : void
+    - openSelected() : void
+  }
+
+  class CustomerProfilePanel <<JPanel>> {
+    - session : UserSession
+    - customerService : CustomerService
+    ~ refresh() : void
+    - saveProfile() : void
+    - changePassword() : void
+  }
+
+  class "OrderDetailDialog" as CustomerOrderDetailDialog <<utility>> {
+    ~ {static} show(Component, OrderService, int, int) : void
+  }
+}
+
+package "laundrykita.service" {
+  class AuthService {
+    - adminDAO : AdminDAO
+    - customerDAO : CustomerDAO
+    + AuthService()
+    + login(String, char[]) : UserSession
+  }
+
+  class OrderService {
+    - orderDAO : OrderDAO
+    - serviceDAO : ServiceDAO
+    - customerDAO : CustomerDAO
+    + searchOrders(String, OrderStatus) : List<Order>
+    + getLatestOrders(int) : List<Order>
+    + getDashboardStats() : DashboardStats
+    + getOrderById(int) : Order
+    + getOrderById(int, int) : Order
+    + getOrdersByCustomerId(int) : List<Order>
+    + createOrder(UserSession, Order, List<OrderDetail>) : int
+    + updateOrderStatus(int, OrderStatus, PaymentStatus) : void
+    + deleteOrder(int) : void
+  }
+
+  class CustomerService {
+    - customerDAO : CustomerDAO
+    + getAllCustomers() : List<Customer>
+    + getCustomerById(int) : Customer
+    + createCustomer(Customer, char[]) : void
+    + updateCustomer(Customer, char[]) : void
+    + deleteCustomer(int) : void
+    + updateOwnProfile(int, Customer) : void
+    + changeOwnPassword(int, char[], char[], char[]) : void
+  }
+
+  class CatalogService {
+    - serviceDAO : ServiceDAO
+    + getAllServices() : List<Service>
+    + createService(Service) : void
+    + updateService(Service) : void
+    + deleteService(int) : void
+  }
+
+  class AuthenticationException <<Exception>> {
+    + AuthenticationException(String)
+  }
+
+  class ServiceException <<RuntimeException>> {
+    + ServiceException(String)
+    + ServiceException(String, Throwable)
+  }
+}
+
+package "laundrykita.dao" {
+  class AdminDAO {
+    + findCredentialByEmail(String) : AccountCredential
+  }
+
+  class CustomerDAO {
+    + findAll() : List<Customer>
+    + findById(int) : Customer
+    + findCredentialByEmail(String) : AccountCredential
+    + findPasswordHash(int) : String
+    + insert(Customer, String) : int
+    + update(Customer) : void
+    + updatePasswordHash(int, String) : void
+    + delete(int) : void
+  }
+
+  class OrderDAO {
+    + search(String, OrderStatus) : List<Order>
+    + findLatest(int) : List<Order>
+    + findByCustomerId(int) : List<Order>
+    + findById(int) : Order
+    + getStatistics() : DashboardStats
+    + insert(Order, List<OrderDetail>) : int
+    + updateStatus(int, OrderStatus, PaymentStatus) : void
+    + delete(int) : void
+  }
+
+  class ServiceDAO {
+    + findAll() : List<Service>
+    + findById(int) : Service
+    + insert(Service) : int
+    + update(Service) : void
+    + delete(int) : void
+  }
+
+  class DataAccessException <<RuntimeException>> {
+    + {static} DUPLICATE_ENTRY : int = 1062
+    + {static} FOREIGN_KEY_RESTRICT : int = 1451
+    - sqlErrorCode : int
+    + isDuplicateEntry() : boolean
+    + isForeignKeyViolation() : boolean
+  }
+}
+
+package "laundrykita.config" {
+  class DatabaseConfig {
+    + {static} getConnection() : Connection
+  }
+}
+
+package "laundrykita.util" {
+  class PasswordHasher {
+    - {static} COST : int = 10
+    + {static} verify(char[], String) : boolean
+    + {static} hash(char[]) : String
+  }
+}
+
+package "laundrykita.model" {
+  class Customer {
+    - id : int
+    - name : String
+    - email : String
+    - phone : String
+    - address : String
+    - orderCount : int
+  }
+
+  class Service {
+    - id : int
+    - serviceType : String
+    - pricePerKg : BigDecimal
+    - category : String
+    - description : String
+    - usageCount : int
+  }
+
+  class Order {
+    - id : int
+    - customerId : int
+    - customerName : String
+    - adminId : Integer
+    - orderDate : LocalDate
+    - weight : BigDecimal
+    - totalPrice : BigDecimal
+    - status : OrderStatus
+    - destination : String
+    - paymentMethod : PaymentMethod
+    - paymentStatus : PaymentStatus
+    - notes : String
+    - estimatedDate : LocalDate
+    - details : List<OrderDetail>
+    + getCode() : String
+  }
+
+  class OrderDetail {
+    - id : int
+    - orderId : int
+    - serviceId : int
+    - serviceType : String
+    - weightKg : BigDecimal
+    - pricePerKg : BigDecimal
+    - subtotal : BigDecimal
+    + {static} calculateSubtotal(BigDecimal, BigDecimal) : BigDecimal
+  }
+
+  class UserSession {
+    - role : Role
+    - userId : int
+    - name : String
+    + isAdmin() : boolean
+  }
+
+  class AccountCredential {
+    - id : int
+    - name : String
+    - passwordHash : String
+  }
+
+  class DashboardStats {
+    - totalOrders : int
+    - waiting : int
+    - inProgress : int
+    - customers : int
+  }
+
+  enum Role {
+    ADMIN
+    CUSTOMER
+  }
+
+  enum OrderStatus {
+    MENUNGGU
+    DIPROSES
+    DICUCI
+    DISETRIKA
+    SELESAI
+    - label : String
+    + getLabel() : String
+    + {static} fromLabel(String) : OrderStatus
+  }
+
+  enum PaymentMethod {
+    TUNAI
+    TRANSFER
+    QRIS
+    - label : String
+    + getLabel() : String
+    + {static} fromLabel(String) : PaymentMethod
+  }
+
+  enum PaymentStatus {
+    BELUM_BAYAR
+    LUNAS
+    - label : String
+    + getLabel() : String
+    + {static} fromLabel(String) : PaymentStatus
+  }
+}
+
+' === Relationships ===
+Main ..> UiTheme
+Main ..> MainFrame
+
+MainFrame --> AuthService
+MainFrame --> UserSession
+MainFrame *-- LoginPanel
+MainFrame ..> AdminPanel
+MainFrame ..> CustomerPanel
+
+LoginPanel --> AuthService
+LoginPanel ..> UserSession
+
+AdminPanel *-- NavSidebar
+AdminPanel *-- AdminDashboardPanel
+AdminPanel *-- AdminOrdersPanel
+AdminPanel *-- NewOrderPanel
+AdminPanel *-- AdminCustomersPanel
+AdminPanel *-- AdminServicesPanel
+
+AdminDashboardPanel --> OrderService
+AdminOrdersPanel --> OrderService
+AdminOrdersPanel ..> AdminOrderDetailDialog
+AdminOrderDetailDialog --> OrderService
+AdminOrderDetailDialog --> Order
+
+NewOrderPanel --> UserSession
+NewOrderPanel --> OrderService
+NewOrderPanel --> CustomerService
+NewOrderPanel --> CatalogService
+
+AdminCustomersPanel --> CustomerService
+AdminCustomersPanel ..> CustomerFormDialog
+CustomerFormDialog --> CustomerService
+
+AdminServicesPanel --> CatalogService
+AdminServicesPanel ..> ServiceFormDialog
+ServiceFormDialog --> CatalogService
+
+CustomerPanel *-- NavSidebar
+CustomerPanel *-- CustomerDashboardPanel
+CustomerPanel *-- CustomerOrdersPanel
+CustomerPanel *-- CustomerProfilePanel
+
+CustomerDashboardPanel --> UserSession
+CustomerDashboardPanel --> CustomerService
+CustomerDashboardPanel --> OrderService
+CustomerDashboardPanel ..> CustomerOrderDetailDialog
+
+CustomerOrdersPanel --> UserSession
+CustomerOrdersPanel --> OrderService
+CustomerOrdersPanel ..> CustomerOrderDetailDialog
+CustomerOrderDetailDialog ..> OrderService
+CustomerOrderDetailDialog ..> Order
+
+CustomerProfilePanel --> UserSession
+CustomerProfilePanel --> CustomerService
+
+AuthService --> AdminDAO
+AuthService --> CustomerDAO
+AuthService ..> PasswordHasher
+AuthService ..> AuthenticationException
+AuthService ..> UserSession
+
+OrderService --> OrderDAO
+OrderService --> ServiceDAO
+OrderService --> CustomerDAO
+OrderService ..> ServiceException
+
+CustomerService --> CustomerDAO
+CustomerService ..> PasswordHasher
+CustomerService ..> ServiceException
+
+CatalogService --> ServiceDAO
+CatalogService ..> ServiceException
+
+AdminDAO ..> DatabaseConfig
+AdminDAO ..> AccountCredential
+AdminDAO ..> DataAccessException
+
+CustomerDAO ..> DatabaseConfig
+CustomerDAO ..> Customer
+CustomerDAO ..> AccountCredential
+CustomerDAO ..> DataAccessException
+
+OrderDAO ..> DatabaseConfig
+OrderDAO ..> Order
+OrderDAO ..> DashboardStats
+OrderDAO ..> DataAccessException
+
+ServiceDAO ..> DatabaseConfig
+ServiceDAO ..> Service
+ServiceDAO ..> DataAccessException
+
+Order *-- "1..*" OrderDetail
+Order --> OrderStatus
+Order --> PaymentMethod
+Order --> PaymentStatus
+UserSession --> Role
+
+' === Layout alignment ===
+OrderService -[hidden]down-> OrderDAO
+CustomerService -[hidden]down-> CustomerDAO
+CatalogService -[hidden]down-> ServiceDAO
+AuthService -[hidden]down-> AdminDAO
+OrderDAO -[hidden]down-> Order
+CustomerDAO -[hidden]down-> Customer
+ServiceDAO -[hidden]down-> Service
+
+@enduml

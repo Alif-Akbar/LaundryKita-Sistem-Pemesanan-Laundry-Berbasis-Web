@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e354a0e6-00e9-4ec1-9a06-bef4aa4e97b6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/config/DatabaseConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/config/DatabaseConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/AdminDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/AdminDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/CustomerDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/CustomerDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/DataAccessException.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/DataAccessException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/OrderDAO$ParamSetter.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/OrderDAO$ParamSetter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/OrderDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/OrderDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/ServiceDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/dao/ServiceDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/NavSidebar$NavButton.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/NavSidebar$NavButton.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/NavSidebar.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/NavSidebar.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$4.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$4.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$AppButton.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$AppButton.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$Avatar.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$Avatar.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$BadgeLabel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$BadgeLabel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$BadgeRenderer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$BadgeRenderer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$ButtonStyle.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$ButtonStyle.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$CellRenderer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$CellRenderer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$FitLabel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$FitLabel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$FitLabel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$FitLabel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$HeaderRenderer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$HeaderRenderer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$IconChip.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$IconChip.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$RoundedPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$RoundedPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$TextRenderer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents$TextRenderer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiComponents.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiFormat.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiFormat.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiIcons$VectorIcon.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiIcons$VectorIcon.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiIcons.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiIcons.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiTheme.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/UiTheme.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminCustomersPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminDashboardPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminDashboardPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminDashboardPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminDashboardPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminDashboardPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminDashboardPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$4.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel$4.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminOrdersPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminServicesPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminServicesPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminServicesPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminServicesPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminServicesPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/AdminServicesPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/CustomerFormDialog$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/CustomerFormDialog$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/CustomerFormDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/CustomerFormDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$DatePicker$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$DatePicker$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$DatePicker.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel$DatePicker.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/NewOrderPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/OrderDetailDialog$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/OrderDetailDialog$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/OrderDetailDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/OrderDetailDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/ServiceFormDialog$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/ServiceFormDialog$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/ServiceFormDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/admin/ServiceFormDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerDashboardPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerDashboardPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerDashboardPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerDashboardPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$4.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel$4.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerOrdersPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerProfilePanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/CustomerProfilePanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/OrderDetailDialog$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/OrderDetailDialog$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/OrderDetailDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/customer/OrderDetailDialog.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/login/LoginPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/login/LoginPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/login/LoginPanel$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/login/LoginPanel$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/login/LoginPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/gui/login/LoginPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/AccountCredential.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/AccountCredential.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Customer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Customer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/DashboardStats.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/DashboardStats.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Order.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Order.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/OrderDetail.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/OrderDetail.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/OrderStatus.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/OrderStatus.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/PaymentMethod.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/PaymentMethod.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/PaymentStatus.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/PaymentStatus.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Role.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Role.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Service.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/Service.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/UserSession.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/model/UserSession.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/AuthService.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/AuthService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/AuthenticationException.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/AuthenticationException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/CatalogService.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/CatalogService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/CustomerService.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/CustomerService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/OrderService.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/OrderService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/ServiceException.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/service/ServiceException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/util/PasswordHasher.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/util/PasswordHasher.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/view/MainFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/view/MainFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/view/MainFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/LaundryKita/laundrykita/view/MainFrame.class" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MgFFgulHtxjCPB0dOhY72LIX3H" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "alif",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/kuliah/SEMESTER 3/DPW ( Teori & Praktikum )/LaundryKita-Sistem-Pemesanan-Laundry-Berbasis-Web/LaundryKita_GUI_FINAL",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e354a0e6-00e9-4ec1-9a06-bef4aa4e97b6" name="Changes" comment="" />
+      <created>1795764203259</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795764203259</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
